@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Configurar Monitor Caducidad TLS</title>
+  <style>
+    body {
+      max-width: 680px;
+      margin: 48px auto;
+      padding: 0 24px;
+      color: #1f2937;
+      font: 16px/1.5 Arial, sans-serif;
+    }
+    h1 { font-size: 25px; margin-bottom: 8px; }
+    .notice {
+      border-left: 4px solid #d97706;
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin: 22px 0;
+      background: #fffbeb;
+    }
+    ol { padding-left: 22px; }
+    li { margin: 8px 0; }
+    button {
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 5px;
+      background: #1d4ed8;
+      color: #fff;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    button:hover { background: #1e40af; }
+    #status { margin-top: 10px; color: #92400e; }
+    .small { color: #6b7280; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <h1>Configura Monitor Caducidad TLS</h1>
+  <p>Para que la extensión pueda leer las fechas del certificado, Chrome necesita habilitar una bandera experimental.</p>
+
+  <div class="notice">
+    <strong>Esto requiere un cambio manual en Chrome.</strong>
+    <ol>
+      <li>Pulsa <strong>Abrir configuración de Chrome</strong>.</li>
+      <li>Busca <strong>WebRequest SecurityInfo</strong> y selecciona <strong>Enabled</strong>.</li>
+      <li>Pulsa <strong>Relaunch</strong> para reiniciar Chrome.</li>
+      <li>Abre la extensión y pulsa <strong>Actualizar</strong>.</li>
+    </ol>
+  </div>
+
+  <button id="openFlagBtn" type="button">Abrir configuración de Chrome</button>
+  <button id="dismissSetupBtn" type="button">Ya activé la bandera</button>
+  <p id="status" aria-live="polite"></p>
+  <p class="small">Chrome puede cambiar o retirar esta bandera en futuras versiones.</p>
+
+  <section aria-labelledby="domainSetupHeading">
+    <h2 id="domainSetupHeading">Cambia los dominios del recordatorio diario</h2>
+    <p>Los dominios preconfigurados se incluyeron como ejemplo rápido. Puedes sustituirlos por los que necesites vigilar.</p>
+    <ol>
+      <li>En la carpeta <code>cert-check-flag-ext</code>, abre <code>dominios.json</code> con Visual Studio Code, Bloc de notas o TextEdit en modo texto sin formato.</li>
+      <li>Agrega o quita dominios. Escribe cada nombre entre comillas, separa las entradas con comas y guarda el archivo.</li>
+      <li>Recarga la extensión en <code>chrome://extensions</code> y abre <strong>Configurar dominios</strong> desde el panel.</li>
+      <li>Pulsa <strong>Autorizar dominios</strong> si hay sitios nuevos. Luego pulsa <strong>Actualizar</strong> en el panel para ver la revisión.</li>
+    </ol>
+    <button id="authorizeDomainsBtn" type="button" disabled>Autorizar dominios</button>
+    <p id="domainSetupStatus" role="status">Leyendo dominios.json…</p>
+  </section>
+
+  <script src="certificate-status.js"></script>
+  <script src="setup.js"></script>
+</body>
+</html>

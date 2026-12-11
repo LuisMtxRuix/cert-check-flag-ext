@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    body { font-family: Arial, sans-serif; width: 320px; padding: 12px; margin: 0; color: #1f2937; }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    h3 { margin: 0; font-size: 15px; }
+    button { font-size: 12px; padding: 4px 8px; cursor: pointer; margin: 2px 2px 2px 0; }
+    .card { border: 1px solid #e5e7eb; border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; }
+    .urgent { border-left: 4px solid #b91c1c; background: #fef2f2; }
+    .warning { border-left: 4px solid #c2410c; background: #fff7ed; }
+    .ok { border-left: 4px solid #15803d; background: #f0fdf4; }
+    .error { border-left: 4px solid #52525b; background: #f9fafb; }
+    .review-summary { padding: 10px; margin-bottom: 12px; }
+    .review-heading { display: block; margin-bottom: 4px; }
+    .domain { font-weight: bold; font-size: 13px; margin-bottom: 2px; }
+    .meta { font-size: 12px; }
+    .tls-warning { font-size: 11px; color: #991b1b; margin-top: 5px; overflow-wrap: anywhere; }
+    .updated { font-size: 11px; color: #6b7280; margin-top: 6px; }
+    .setup { border: 1px solid #f59e0b; border-radius: 6px; padding: 9px; margin-bottom: 10px; background: #fffbeb; }
+    .setup-title { font-size: 12px; font-weight: bold; margin-bottom: 4px; }
+    .setup-copy { font-size: 11px; line-height: 1.4; margin-bottom: 7px; }
+    .setup-status { font-size: 11px; line-height: 1.4; margin-top: 5px; color: #92400e; }
+    .manual-lookup { border-bottom: 1px solid #e5e7eb; margin-bottom: 12px; padding-bottom: 10px; }
+    .manual-lookup label { display: block; margin-bottom: 4px; font-weight: bold; font-size: 13px; }
+    .manual-controls { display: flex; align-items: center; gap: 6px; }
+    .manual-controls input { flex: 1; min-width: 0; box-sizing: border-box; padding: 5px 6px; }
+    .manual-controls button { margin: 0; }
+    #manualResult { overflow-wrap: anywhere; }
+    #manualResult:not(:empty) { margin-top: 8px; }
+    #manualResult .card { margin-bottom: 0; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h3>Estatus de certificados</h3>
+    <button id="refreshBtn" type="button">Actualizar</button>
+  </div>
+  <button id="configureDomainsBtn" type="button">Configurar dominios</button>
+  <div id="setupNotice" class="setup" hidden>
+    <div class="setup-title">Configuración inicial de Chrome</div>
+    <div class="setup-copy">Para leer el certificado, activa la bandera experimental WebRequest SecurityInfo y reinicia Chrome.</div>
+    <button id="openFlagBtn" type="button">Abrir configuración</button>
+    <button id="dismissSetupBtn" type="button">Ya activé la bandera</button>
+    <div id="flagStatus" class="setup-status" aria-live="polite"></div>
+  </div>
+  <section class="manual-lookup" aria-label="Consulta manual">
+    <form id="manualLookupForm">
+      <label for="lookupDomain">Consultar un dominio</label>
+      <div class="manual-controls">
+        <input id="lookupDomain" type="text" placeholder="ejemplo.com" required
+               maxlength="265" inputmode="url" autocapitalize="none" autocomplete="off" spellcheck="false" />
+        <button id="lookupBtn" type="submit">Consultar</button>
+      </div>
+    </form>
+    <div id="manualResult" class="meta" role="status"></div>
+  </section>
+  <div id="reviewSummary" class="card review-summary" role="status" hidden>
+    <strong id="reviewHeading" class="review-heading"></strong>
+    <div id="reviewMessage" class="meta"></div>
+  </div>
+  <div id="list">Cargando...</div>
+  <div id="updatedAt" class="updated"></div>
+  <script src="certificate-status.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
