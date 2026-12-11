@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Monitor Caducidad TLS",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Revisa a diario la caducidad de un certificado TLS y avisa cuando toca renovarlo.",
   "minimum_chrome_version": "144",
   "permissions": [

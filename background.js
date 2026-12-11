@@ -76,12 +76,9 @@ function registerCertificateListeners() {
       headers.addListener(receiveCertificateHeaders, DOMAIN_REQUEST_FILTER, ["securityInfoRawDer"]);
     }
   } catch (error) {
-    // Chromium can reject registration until the extension has host access.
     console.warn("WebRequest SecurityInfo no está disponible:", error);
   }
 }
-
-registerCertificateListeners();
 
 chrome.runtime.onInstalled.addListener((details) => {
   if (details.reason === "install") {
@@ -187,6 +184,11 @@ async function checkSingleDomain(domain) {
   const checkedAt = new Date().toISOString();
 
   try {
+    const origins = [certificateHostPermission(domain)];
+    if (!(await chrome.permissions.contains({ origins }))) {
+      throw new Error("Concede acceso desde Configurar dominios en el panel de la extensión.");
+    }
+
     const certificate = await requestCertificate(domain);
     const expiresAtMs = Date.parse(certificate.expiresAt);
     const tlsAuthorizationError = TLS_STATE_MESSAGES.get(certificate.tlsState);
@@ -256,17 +258,7 @@ async function revealManualLookup() {
 
 async function runCertificateReview() {
   const domains = await loadConfiguredDomains();
-  const results = await Promise.all(domains.map(async (domain) => {
-    const origins = [certificateHostPermission(domain)];
-    if (!(await chrome.permissions.contains({ origins }))) {
-      return {
-        domain,
-        error: "Concede acceso desde Configurar dominios en el panel de la extensión.",
-        checkedAt: new Date().toISOString()
-      };
-    }
-    return checkSingleDomain(domain);
-  }));
+  const results = await Promise.all(domains.map(checkSingleDomain));
   return storeReviewResults(results);
 }
 
